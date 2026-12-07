@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMENTYX | Um Jogo. Mil Possibilidades.</title>
+  <meta name="description" content="Portal oficial da OMENTYX. Canal gamer, conteúdos de simulação e estratégia, e biblioteca oficial de e-books e guias de evolução." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: #0f1014;
+      --bg-card-hover: #15171e;
+      --red-neon: #e61919;
+      --red-glow: rgba(230, 25, 25, 0.45);
+      --red-dark: #8a0c0c;
+      --steel: #c4c9d4;
+      --text-main: #f2f4f8;
+      --text-muted: #9aa1b0;
+      --border-steel: rgba(196, 201, 212, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(230, 25, 25, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #070709 0%, #0b0b0f 100%);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-link img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--red-neon);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-neon), var(--red-dark));
+      color: #fff;
+      box-shadow: 0 0 20px var(--red-glow);
+      border-color: rgba(255, 100, 100, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(230, 25, 25, 0.75);
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border-color: var(--border-steel);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-neon);
+      color: #fff;
+      background: rgba(230, 25, 25, 0.1);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 56px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-logo {
+      max-width: 340px;
+      width: 82%;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(230, 25, 25, 0.35));
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border: 1px solid rgba(230, 25, 25, 0.5);
+      background: rgba(230, 25, 25, 0.12);
+      color: #ff6b6b;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.2vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 20%, #b4bcc8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.18rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .banner-showcase {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-steel);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    .banner-showcase img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 span {
+      color: var(--red-neon);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .divider-line {
+      width: 80px;
+      height: 3px;
+      background: var(--red-neon);
+      margin: 14px auto 0;
+      box-shadow: 0 0 12px var(--red-neon);
+    }
+
+    /* E-BOOKS SHOWCASE */
+    .featured-product {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid rgba(230, 25, 25, 0.35);
+      border-radius: 10px;
+      padding: 34px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      margin-bottom: 44px;
+    }
+
+    .featured-media img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--border-steel);
+    }
+
+    .featured-info h3 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .pillars-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .pillars-strip span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-steel);
+      border-radius: 3px;
+      color: var(--steel);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .feature-list li {
+      padding: 6px 0;
+      font-size: 1.08rem;
+      color: #d8dde6;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-list li::before {
+      content: "▸";
+      color: var(--red-neon);
+      font-weight: bold;
+    }
+
+    /* BIBLIOTECA ESCALÁVEL DE E-BOOKS */
+    .ebooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .ebook-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-steel);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ebook-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red-neon);
+    }
+
+    .ebook-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .ebook-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ebook-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red-neon);
+      margin-bottom: 6px;
+    }
+
+    .ebook-card-body h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .ebook-card-body p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    /* PILARES DO CANAL */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .pillar-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-steel);
+      border-left: 3px solid var(--red-neon);
+      border-radius: 6px;
+      padding: 22px;
+      transition: background 0.2s ease;
+    }
+
+    .pillar-box:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .pillar-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .pillar-box p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* REDES SOCIAIS */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .social-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-steel);
+      border-radius: 8px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .social-card:hover {
+      border-color: var(--red-neon);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(230, 25, 25, 0.2);
+    }
+
+    .social-card strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .social-card span {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-steel);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: #050507;
+    }
+
+    footer strong {
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    @media (max-width: 860px) {
+      .featured-product {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#topo" class="brand-link">
+        <img src="assets/logo.png" alt="OMENTYX Logo">
+      </a>
+      <nav class="nav-links">
+        <a href="#biblioteca">E-books</a>
+        <a href="#universo">Universo OMENTYX</a>
+        <a href="#comunidade">Canais & Redes</a>
+      </nav>
+      <a href="https://pay.cakto.com.br/6oskvxc_1333034" target="_blank" rel="noopener" class="btn btn-primary">
+        Acessar Masterclass
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <img src="assets/logo.png" alt="OMENTYX - Um Jogo. Mil Possibilidades." class="hero-logo">
+        <div class="badge-tag">Portal Oficial • Canal &amp; Materiais Digitais</div>
+        <h1>Um Jogo. Mil Possibilidades.</h1>
+        <p>
+          Bem-vindo ao quartel-general da <strong>OMENTYX</strong>. Acompanhe nossas séries de simuladores, estratégia e aventura, e acelere sua evolução no universo gamer com nossos guias e ferramentas práticas.
+        </p>
+        <div class="hero-actions">
+          <a href="#biblioteca" class="btn btn-primary">Explorar E-books</a>
+          <a href="https://www.youtube.com/@Omentyx" target="_blank" rel="noopener" class="btn btn-outline">Inscrever-se no YouTube</a>
+        </div>
+        <div class="banner-showcase">
+          <img src="assets/banner-canal.jpg" alt="Universo OMENTYX - Simuladores, Máquinas, Estratégia e Aventura">
+        </div>
+      </div>
+    </section>
+
+    <!-- VITRINE DE E-BOOKS -->
+    <section id="biblioteca">
+      <div class="container">
+        <div class="section-header">
+          <h2>Biblioteca Oficial <span>OMENTYX</span></h2>
+          <p>Guias estruturados com método para transformar sua rotina, mentalidade e desempenho nos games.</p>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- DESTAQUE PRINCIPAL -->
+        <div class="featured-product">
+          <div class="featured-media">
+            <img src="assets/mockup-3d.png" alt="Gamer Masterclass - Do Iniciante ao Pro Player">
+          </div>
+          <div class="featured-info">
+            <div class="badge-tag">Edição Oficial • Lançamento</div>
+            <h3>Gamer Masterclass: Do Iniciante ao Pro Player</h3>
+            <p style="color: var(--text-muted); font-size: 1.08rem;">
+              O guia profissional completo para evoluir com método no universo dos games — do ajuste fino do setup à mentalidade competitiva e criação de conteúdo.
+            </p>
+            <div class="pillars-strip">
+              <span>TREINO</span>
+              <span>ESTRATÉGIA</span>
+              <span>SETUP</span>
+              <span>COMPETITIVO</span>
+              <span>CRIAÇÃO</span>
+              <span>CARREIRA</span>
+            </div>
+            <ul class="feature-list">
+              <li>Planejamento prático de evolução e rotina de treino inteligente</li>
+              <li>Otimização de setup, ergonomia e foco durante as partidas</li>
+              <li>Caminhos reais para crescer com criação de conteúdo e carreira gamer</li>
+              <li>Acesso imediato em formato digital para PC, tablet e celular</li>
+            </ul>
+            <a href="https://pay.cakto.com.br/6oskvxc_1333034" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+              Garantir Meu Acesso Agora
+            </a>
+          </div>
+        </div>
+
+        <!-- GRADE ESCALÁVEL DE E-BOOKS (DUPLIQUE UM .ebook-card PARA ADICIONAR NOVOS LIVROS) -->
+        <div class="ebooks-grid">
+          
+          <!-- CARD 1: GUIA PRINCIPAL -->
+          <article class="ebook-card">
+            <img src="assets/capa-pro-player.png" alt="Capa Do Iniciante ao Pro Player">
+            <div class="ebook-card-body">
+              <span class="ebook-status">Disponível Agora</span>
+              <h4>Do Iniciante ao Pro Player</h4>
+              <p>O guia profissional definitivo cobrindo treino, estratégia, setup, competitivo, criação e carreira.</p>
+              <a href="https://pay.cakto.com.br/6oskvxc_1333034" target="_blank" rel="noopener" class="btn btn-primary">
+                Adquirir E-book
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: WORKBOOK -->
+          <article class="ebook-card">
+            <img src="assets/capa-workbook.png" alt="Capa Workbook de Evolução Gamer">
+            <div class="ebook-card-body">
+              <span class="ebook-status">Material Prático</span>
+              <h4>Workbook de Evolução Gamer</h4>
+              <p>8 ferramentas práticas para organizar metas, acompanhar sua evolução e aplicar o método na prática.</p>
+              <a href="https://pay.cakto.com.br/6oskvxc_1333034" target="_blank" rel="noopener" class="btn btn-outline">
+                Conhecer Material
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSO OMENTYX (OS 6 PILARES DO CANAL) -->
+    <section id="universo">
+      <div class="container">
+        <div class="section-header">
+          <h2>O Universo <span>OMENTYX</span></h2>
+          <p>Conteúdo variado e imersivo todos os dias nos nossos canais oficiais.</p>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-box">
+            <h3>Simuladores de Direção</h3>
+            <p>Rotas desafiadoras, transporte pesado, logística e realismo máximo nas estradas.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Máquinas e Construção</h3>
+            <p>Operação de equipamentos pesados, obras complexas e engenharia em campo.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Gerenciamento e Estratégia</h3>
+            <p>Planejamento, tomada de decisão sob pressão e construção de impérios.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Jogos Variados</h3>
+            <p>Lançamentos, desafios especiais e experiências que fogem do óbvio.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Exploração e Aventura</h3>
+            <p>Desbravando mapas abertos, trilhas extremas e mundos cheios de segredos.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Comunidade em Evolução</h3>
+            <p>Um espaço ativo para trocar ideias, evoluir juntos e participar das lives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANAIS E REDES SOCIAIS -->
+    <section id="comunidade">
+      <div class="container">
+        <div class="section-header">
+          <h2>Conecte-se com a <span>OMENTYX</span></h2>
+          <p>Acompanhe os vídeos, transmissões ao vivo e novidades em todas as plataformas.</p>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="social-grid">
+          <a href="https://www.youtube.com/@Omentyx" target="_blank" rel="noopener" class="social-card">
+            <strong>YouTube</strong>
+            <span>@Omentyx • Vídeos &amp; Séries</span>
+          </a>
+          <a href="https://www.twitch.tv/OMENTYX" target="_blank" rel="noopener" class="social-card">
+            <strong>Twitch</strong>
+            <span>twitch.tv/OMENTYX • Lives</span>
+          </a>
+          <a href="https://www.instagram.com/omentyxofc/" target="_blank" rel="noopener" class="social-card">
+            <strong>Instagram</strong>
+            <span>@omentyxofc • Bastidores &amp; Cortes</span>
+          </a>
+          <a href="https://www.facebook.com/omentyx.store/" target="_blank" rel="noopener" class="social-card">
+            <strong>Facebook</strong>
+            <span>omentyx.store • Comunidade</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <p><strong>OMENTYX</strong> — UM JOGO. MIL POSSIBILIDADES.</p>
+      <p style="margin-top: 6px;">© 2026 OMENTYX. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
